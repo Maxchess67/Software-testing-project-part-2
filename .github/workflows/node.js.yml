@@ -28,12 +28,18 @@ jobs:
           cache: 'npm'
 
       - name: Dependancy installation
+        id: install_dependencies
         run: npm ci
 
-      - name: Execution of tests with coverage
-        run: npm run test
+      - name: Execution of tests
+        run: npm test
+
+      - name: Generate the coverage report
+        if: always() && steps.install_dependencies.outcome == 'success'
+        run: npm run test:coverage
 
       - name: Sending the coverage to Coveralls
+        if: always() && steps.install_dependencies.outcome == 'success'
         uses: coverallsapp/github-action@v2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}

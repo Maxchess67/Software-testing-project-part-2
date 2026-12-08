@@ -5,7 +5,8 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "node --test --experimental-test-coverage --test-coverage-include=\"src/{add,eq,get,toNumber,words,reduce,at,defaultTo,filter,keys}.js\" --test-coverage-exclude=\"src/.internal/**\" --test-reporter=lcov --test-reporter-destination=coverage/lcov.info tests/test.js"
+    "test": "node --test --test-reporter=spec tests/test.js",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/{add,eq,get,toNumber,words,reduce,at,defaultTo,filter,keys}.js\" --test-coverage-exclude=\"src/.internal/**\" --test-reporter=lcov --test-reporter-destination=coverage/lcov.info tests/test.js"
   },
   "author": "",
   "license": "MIT",
