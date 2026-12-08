@@ -5,8 +5,9 @@ name: CI
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, feature/unit-tests-ci ]
   pull_request:
+    branches: [ main ]
 
 permissions:
   contents: read
