@@ -20,6 +20,10 @@ jobs:
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
+    - name: Coveralls GitHub Action
+      uses: coverallsapp/github-action@v2.3.8
+      with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
     - uses: actions/checkout@v4
     - name: Use Node.js ${{ matrix.node-version }}
       uses: actions/setup-node@v4
@@ -29,8 +33,3 @@ jobs:
     - run: npm ci
     - run: npm run build --if-present
     - run: npm test
-
-    - name: Coveralls GitHub Action
-      uses: coverallsapp/github-action@v2.3.8
-      with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
