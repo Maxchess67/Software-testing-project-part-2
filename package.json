@@ -5,7 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "node tests/test.js"
+    "test": "vitest run --coverage --coverage.reporter=lcov"
   },
   "author": "",
   "license": "MIT",
