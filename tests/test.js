@@ -13,42 +13,66 @@ import toNumber from '../src/toNumber.js'
 import words from '../src/words.js'
 
 describe('add.js — Part 1 planned cases', () => {
+  it('adds 6 and 4', () => {
+    assert.equal(add(6, 4), 10)
+  })
+
+  it('adds 3.14 and 4.2 approximately', () => {
+    assert.ok(Math.abs(add(3.14, 4.2) - 7.34) < 1e-10)
+  })
+
+  it('adds two negative numbers', () => {
+    assert.equal(add(-3, -7), -10)
+  })
+
+  it('adds a negative and a positive decimal approximately', () => {
+    assert.ok(Math.abs(add(-2, 5.15) - 3.15) < 1e-10)
+  })
+
+  it('adds a positive and a negative decimal approximately', () => {
+    assert.ok(Math.abs(add(3, -4.7) - -1.7) < 1e-10)
+  })
+
+  it('adds zero and a positive number', () => {
+    assert.equal(add(0, 2), 2)
+  })
+
+  it('throws for a numeric value and a nonnumeric string', () => {
+    assert.throws(() => add(3, 'should not work'))
+  })
+
+  it('throws for an array argument', () => {
+    assert.throws(() => add([1, 3], 2))
+  })
+
+  it('throws for two nonnumeric strings', () => {
+    assert.throws(() => add('definitively', 'should not work'))
+  })
+})
+
+describe('add.js — AI-assisted cases', () => {
   it('adds 25 and 5', () => {
     assert.equal(add(25, 5), 30)
-  })
-
-  it('returns 6 when the second argument is undefined', () => {
-    assert.equal(add(6, undefined), 6)
-  })
-
-  it('concatenates string values', () => {
-    assert.equal(add('6', '4'), '64')
   })
 
   it('preserves JavaScript floating-point addition behavior', () => {
     assert.equal(add(0.1, 0.2), 0.30000000000000004)
   })
 
-  it('concatenates a number with a nonnumeric string', () => {
-    assert.equal(add(3, 'should not work'), '3should not work')
+  it('throws when the second argument is undefined', () => {
+    assert.throws(() => add(6, undefined))
   })
 
-  it('returns NaN when an array cannot be converted to a number', () => {
-    assert.ok(Number.isNaN(add([1, 3], 2)))
+  it('throws for string arguments', () => {
+    assert.throws(() => add('6', '4'))
   })
 
-  it('concatenates two nonnumeric strings without a separator', () => {
-    assert.equal(add('definitively', 'should not work'), 'definitivelyshould not work')
-  })
-})
-
-describe('add.js — AI-assisted cases', () => {
-  it('returns the configured default when both arguments are undefined', () => {
-    assert.equal(add(undefined, undefined), 0)
+  it('throws when both arguments are undefined', () => {
+    assert.throws(() => add(undefined, undefined))
   })
 
-  it('adds a number and a string by converting both operands to strings', () => {
-    assert.equal(add(5, '4'), '54')
+  it('throws for a number and a string argument', () => {
+    assert.throws(() => add(5, '4'))
   })
 })
 
@@ -131,10 +155,13 @@ describe('toNumber.js — AI-assisted cases', () => {
 })
 
 describe('eq.js', () => {
-  it("compares values using the implementation's loose equality check", () => {
+  it('compares equal values and rejects different values', () => {
     assert.equal(eq('same', 'same'), true)
-    assert.equal(eq('1', 1), true)
     assert.equal(eq(1, 2), false)
+  })
+
+  it('does not coerce values of different types', () => {
+    assert.equal(eq('1', 1), false)
   })
 
   it('treats NaN values and signed zeroes as equivalent', () => {
@@ -242,7 +269,7 @@ describe('defaultTo.js', () => {
     assert.equal(defaultTo(0, 10), 0)
     assert.equal(defaultTo(false, true), false)
     assert.equal(defaultTo('', 'fallback'), '')
-    assert.ok(Number.isNaN(defaultTo(NaN, 10)))
+    assert.equal(defaultTo(NaN, 10), 10)
   })
 })
 
@@ -259,9 +286,12 @@ describe('filter.js', () => {
     assert.notEqual(result, input)
   })
 
-  it("returns the implementation's empty placeholder when there are no matches", () => {
-    assert.deepEqual(filter([1, 2], () => false), [[]])
-    assert.deepEqual(filter([], () => true), [[]])
+  it('returns an empty array when no values match', () => {
+    assert.deepEqual(filter([1, 2], () => false), [])
+  })
+
+  it('returns an empty array for an empty input array', () => {
+    assert.deepEqual(filter([], () => true), [])
   })
 
   it('returns the implementation result for null and undefined arrays without calling the predicate', () => {
@@ -272,7 +302,40 @@ describe('filter.js', () => {
   })
 })
 
-describe('keys.js', () => {
+describe('keys.js — Part 1 planned cases', () => {
+  it('returns own enumerable keys and excludes the inherited key', () => {
+    const prototype = { c: 3 }
+    const object = Object.assign(Object.create(prototype), { a: 1, b: 2 })
+
+    assert.deepEqual(keys(object), ['a', 'b'])
+  })
+
+  it('returns index keys for a string', () => {
+    assert.deepEqual(keys('hi'), ['0', '1'])
+  })
+
+  it('returns index keys for the planned array', () => {
+    assert.deepEqual(keys([3, 4, 2]), ['0', '1', '2'])
+  })
+
+  it('returns keys for an object with three properties', () => {
+    assert.deepEqual(keys({ a: 1, b: 2, c: 1 }), ['a', 'b', 'c'])
+  })
+
+  it('returns an empty array for an empty object', () => {
+    assert.deepEqual(keys({}), [])
+  })
+
+  it('throws for a numeric value as specified by the Part 1 plan', () => {
+    assert.throws(() => keys(1))
+  })
+
+  it('returns the planned numeric property keys', () => {
+    assert.deepEqual(keys({ '1': ['a', 'c'], '2': ['b'] }), ['1', '2'])
+  })
+})
+
+describe('keys.js — AI-assisted cases', () => {
   it('returns own enumerable keys and excludes inherited keys', () => {
     const prototype = { inherited: true }
     const object = Object.assign(Object.create(prototype), { own: true })
