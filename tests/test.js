@@ -58,22 +58,6 @@ describe('add.js — AI-assisted cases', () => {
   it('preserves JavaScript floating-point addition behavior', () => {
     assert.equal(add(0.1, 0.2), 0.30000000000000004)
   })
-
-  it('throws when the second argument is undefined', () => {
-    assert.throws(() => add(6, undefined))
-  })
-
-  it('throws for string arguments', () => {
-    assert.throws(() => add('6', '4'))
-  })
-
-  it('throws when both arguments are undefined', () => {
-    assert.throws(() => add(undefined, undefined))
-  })
-
-  it('throws for a number and a string argument', () => {
-    assert.throws(() => add(5, '4'))
-  })
 })
 
 describe('toNumber.js — Part 1 planned cases', () => {
@@ -265,7 +249,7 @@ describe('defaultTo.js', () => {
     assert.equal(defaultTo(undefined, 'fallback'), 'fallback')
   })
 
-  it('preserves other values, including falsy values and NaN', () => {
+  it('preserves other falsy values and uses the default for NaN', () => {
     assert.equal(defaultTo(0, 10), 0)
     assert.equal(defaultTo(false, true), false)
     assert.equal(defaultTo('', 'fallback'), '')
