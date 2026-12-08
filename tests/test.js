@@ -249,10 +249,13 @@ describe('defaultTo.js', () => {
     assert.equal(defaultTo(undefined, 'fallback'), 'fallback')
   })
 
-  it('preserves other falsy values and uses the default for NaN', () => {
+  it('preserves other falsy values', () => {
     assert.equal(defaultTo(0, 10), 0)
     assert.equal(defaultTo(false, true), false)
     assert.equal(defaultTo('', 'fallback'), '')
+  })
+
+  it('uses the default for NaN', () => {
     assert.equal(defaultTo(NaN, 10), 10)
   })
 })
