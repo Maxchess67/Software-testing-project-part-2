@@ -84,6 +84,38 @@ describe('toNumber.js — AI-assisted cases', () => {
   it('returns NaN for symbol values', () => {
     assert.ok(Number.isNaN(toNumber(Symbol('value'))))
   })
+
+  it('converts objects through a primitive valueOf result', () => {
+    assert.equal(toNumber({ valueOf: () => '42' }), 42)
+  })
+
+  it('converts an object returned by valueOf through its string representation', () => {
+    const value = {
+      valueOf: () => ({ toString: () => '27' })
+    }
+
+    assert.equal(toNumber(value), 27)
+  })
+
+  it('converts objects whose valueOf is not callable through their string representation', () => {
+    const value = {
+      valueOf: null,
+      toString: () => '18'
+    }
+
+    assert.equal(toNumber(value), 18)
+  })
+
+  it('converts booleans and nullish values using numeric coercion', () => {
+    assert.equal(toNumber(true), 1)
+    assert.equal(toNumber(false), 0)
+    assert.equal(toNumber(null), 0)
+    assert.ok(Number.isNaN(toNumber(undefined)))
+  })
+
+  it('preserves negative zero returned by an object valueOf method', () => {
+    assert.equal(Object.is(toNumber({ valueOf: () => -0 }), -0), true)
+  })
 })
 
 describe('eq.js', () => {
@@ -141,6 +173,14 @@ describe('words.js', () => {
   it('handles Unicode words and strings with no matches', () => {
     assert.deepEqual(words('café'), ['café'])
     assert.deepEqual(words('...'), [])
+  })
+
+  it('splits plain ASCII text through the ASCII word-processing path', () => {
+    assert.deepEqual(words('alpha beta gamma'), ['alpha', 'beta', 'gamma'])
+  })
+
+  it('returns an empty array when a custom pattern has no matches', () => {
+    assert.deepEqual(words('no digits here', /\d+/g), [])
   })
 })
 
@@ -210,6 +250,13 @@ describe('filter.js', () => {
   it("returns the implementation's empty placeholder when there are no matches", () => {
     assert.deepEqual(filter([1, 2], () => false), [[]])
     assert.deepEqual(filter([], () => true), [[]])
+  })
+
+  it('returns the implementation result for null and undefined arrays without calling the predicate', () => {
+    const predicate = () => assert.fail('predicate should not run for nullish arrays')
+
+    assert.deepEqual(filter(null, predicate), [[]])
+    assert.deepEqual(filter(undefined, predicate), [[]])
   })
 })
 
