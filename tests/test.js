@@ -28,6 +28,18 @@ describe('add.js — Part 1 planned cases', () => {
   it('preserves JavaScript floating-point addition behavior', () => {
     assert.equal(add(0.1, 0.2), 0.30000000000000004)
   })
+
+  it('concatenates a number with a nonnumeric string', () => {
+    assert.equal(add(3, 'should not work'), '3should not work')
+  })
+
+  it('returns NaN when an array cannot be converted to a number', () => {
+    assert.ok(Number.isNaN(add([1, 3], 2)))
+  })
+
+  it('concatenates two nonnumeric strings without a separator', () => {
+    assert.equal(add('definitively', 'should not work'), 'definitivelyshould not work')
+  })
 })
 
 describe('add.js — AI-assisted cases', () => {
